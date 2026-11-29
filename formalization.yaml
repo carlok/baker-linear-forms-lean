@@ -1,0 +1,295 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Baker's theorem on linear forms in logarithms"
+  description: >-
+    A Lean 4 and Mathlib proof of Baker's theorem on linear forms in logarithms
+    (1966), in its qualitative form with a constant term: if λ₁, …, λₙ are
+    complex numbers whose exponentials are algebraic, linearly independent over
+    ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then
+    β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0; equivalently, 1, λ₁, …, λₙ are linearly
+    independent over the algebraic numbers. No lower bound for the linear form
+    is stated. The proof is not Baker's: it follows the route of Bertrand and
+    Masser (1980), as Waldschmidt writes it in Chapter 4 of Diophantine
+    Approximation on Linear Algebraic Groups (2000). The criterion of
+    Schneider–Lang for ℂ^{d₀} × (ℂ^×)^{d₁} with d₀ ≤ 1 and a Cartesian set of
+    points (Corollary 4.2) is proved directly, with Siegel's lemma, a Schwarz
+    lemma for Cartesian products, Liouville's inequality and a first
+    non-vanishing derivative, and no zero estimate. Applied to the conjugates
+    of a linear form whose coefficients are a basis of a number field, it gives
+    Theorem 4.5, from which the theorem follows. This repository is a
+    self-contained extract of the theorem from the library
+    github.com/carlok/diaz-modulus-lean, which is the canonical home of the
+    proof. One module, the Lindemann–Weierstrass development behind
+    Hermite–Lindemann, is Yuyang Zhao's work from the unmerged Mathlib pull
+    request #28013 (Apache-2.0).
+  authors:
+    - "Carlo Perassi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Carlo Perassi"
+
+# No `repository` block: this repository contains the whole proof development.
+
+classification:
+  arxiv: ["math.NT", "cs.LO"]
+  msc2020: ["11J86", "11J81", "68V20"]
+
+sources:
+  - title: "Linear forms in the logarithms of algebraic numbers I"
+    authors:
+      - "A. Baker"
+    type: "paper"
+    location: "Mathematika 13 (1966), 204–216"
+    relationship: formalizes
+    note: >-
+      The theorem. The Lean statement is Baker's qualitative theorem in the form
+      with a constant term: 1, λ₁, …, λₙ are linearly independent over the
+      algebraic numbers when the λᵢ are logarithms of algebraic numbers,
+      linearly independent over ℚ. The Lean proof does not follow Baker's
+      method; it follows Waldschmidt's Chapter 4 (below).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Diophantine Approximation on Linear Algebraic Groups"
+    authors:
+      - "M. Waldschmidt"
+    type: "book"
+    location: "Grundlehren der mathematischen Wissenschaften 326, Springer, 2000; Theorem 1.6 (p. 3), Chapter 4 (§4.2.4–§4.2.5, Corollary 4.2, Theorem 4.5, Proposition 4.7, Proposition 4.10, §4.6)"
+    relationship: formalizes
+    note: >-
+      Theorem 1.6 states the theorem, and §4.2.5 deduces it from Theorem 4.5.
+      The Lean proof follows the chapter: Corollary 4.2, the criterion of
+      Schneider–Lang for Cartesian products, is proved for d₀ ≤ 1 directly as in
+      §4.6, with the Schwarz lemma of Proposition 4.7 and the auxiliary function
+      of Proposition 4.10, and gives Theorem 4.5 through the trace form. Two
+      departures: step 5 of §4.6 is carried out with vanishing to a given total
+      order instead of to a given order in each coordinate, which the change of
+      variables there does not preserve (only the constants change); and the
+      asymptotic inequalities that the parameters of §4.6 must satisfy, which
+      the book states without proof, are proved. It is a formal proof in that
+      method, not a line-by-line transcription of the book.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Linear forms in elliptic integrals"
+    authors:
+      - "D. Bertrand"
+      - "D. W. Masser"
+    type: "paper"
+    location: "Invent. Math. 58 (1980), 283–288"
+    relationship: background
+    note: >-
+      The route: Baker's theorem as a consequence of the criterion of
+      Schneider–Lang in several variables, which Waldschmidt's Chapter 4
+      presents and the Lean proof follows.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A note on Baker's theorem"
+    authors:
+      - "D. W. Masser"
+    type: "paper"
+    location: "Recent Progress in Analytic Number Theory, Vol. 2 (Durham, 1979), Academic Press, 1981, 153–158"
+    relationship: background
+    note: >-
+      Masser's account of the same deduction of Baker's theorem from the
+      criterion of Schneider–Lang, cited with Bertrand and Masser (1980) as the
+      origin of the route.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Transcendental Number Theory"
+    authors:
+      - "A. Baker"
+    type: "book"
+    location: "Cambridge University Press, 1975, Theorem 2.1"
+    relationship: background
+    note: >-
+      Theorem 2.1 states the theorem in the form used here. Its proof in
+      Chapter 2, Baker's own, is not the one formalized.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/carlok/diaz-modulus-lean"
+    relationship: other
+    note: >-
+      The canonical home of this proof, by the same author, and of a wider
+      library on Diaz's conjecture. The theorem has been there as
+      Transcendence.baker_linear_forms_in_logarithms since 2026-10-02. This
+      repository copies its import closure (thirty-five modules, 6,963 lines,
+      at commit ab0da60e054e39b6b392e37fae5679823eebcd80) with the import paths
+      and the namespaces renamed, so that the theorem can be checked on its
+      own. The proofs are the same; corrections are made there first. The
+      library also proves results not included here.
+  - id: "https://github.com/leanprover-community/mathlib4/pull/28013"
+    relationship: adapts
+    note: >-
+      Yuyang Zhao's Lean proof of the Lindemann–Weierstrass theorem, an unmerged
+      Mathlib pull request released under Apache-2.0.
+      BakerLinearForms/Basic/LindemannWeierstrass.lean is the adaptation of it
+      in diaz-modulus-lean to the pinned Mathlib, and keeps his copyright
+      notices; its declarations keep the names the pull request gives them. It
+      comes into this repository through the imports of the library's base
+      modules, which use it for Hermite–Lindemann.
+  - id: "https://github.com/mkaratarakis/mathlib4/tree/baker"
+    relationship: independent
+    note: >-
+      M. Karatarakis's Lean formalisation of Baker's theorem by the same route,
+      Chapter 4 of Waldschmidt's book, with Corollary 4.2 for every d₀ ≤ n and
+      Proposition 4.7, on the branch baker of his Mathlib fork (last commit
+      2026-09-24, not in Mathlib). The proofs here were written without use of
+      it.
+  - id: "https://github.com/jcobosmeta/lean-matveev-theorem"
+    relationship: independent
+    note: >-
+      A Lean formalisation of Matveev's lower bound for linear forms in
+      logarithms, created on 2026-11-24, which proves the same qualitative
+      theorem completely (Matveev.Baker.baker) by Baker's own method, following
+      Chapter 2 of his 1975 book. It was not used here.
+
+status:
+  scope: >-
+    Formalized and compared: Baker's theorem on linear forms in logarithms,
+    qualitative, with a constant term,
+    BakerLinearForms.baker_linear_forms_in_logarithms_theorem in Challenge.lean.
+    For n complex numbers l with algebraic exponentials, linearly independent
+    over ℚ, and algebraic complex numbers b₀ and b, not all zero,
+    b₀ + ∑ i, b i * l i ≠ 0.
+
+    Proved in the library but not compared: the steps of the proof, among them
+    the criterion of Schneider–Lang for Cartesian products with d₀ ≤ 1
+    (BakerLinearForms.Transcendence.schneider_lang_cartesian), the Schwarz
+    lemma for Cartesian products
+    (BakerLinearForms.Transcendence.cartesian_schwarz), the auxiliary function
+    of Proposition 4.10 (BakerLinearForms.Transcendence.siegel_small_values)
+    and Theorem 4.5 for a basis of a number field
+    (BakerLinearForms.Transcendence.baker_number_field_basis). The repository
+    also contains library modules that come in through imports and are not
+    used by the proof, among them Hermite–Lindemann and the
+    Lindemann–Weierstrass theorem.
+
+    Not formalized: any lower bound for linear forms in logarithms (Baker's
+    effective theorems, Baker–Wüstholz, Matveev); Corollary 4.2 for d₀ ≥ 2 and
+    the general criterion of Schneider–Lang; the p-adic analogue (Brumer).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BakerLinearForms.baker_linear_forms_in_logarithms_theorem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "BakerLinearForms.Transcendence.baker_linear_forms_in_logarithms"
+      file: "BakerLinearForms/Basic/baker_linear_forms_in_logarithms.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic); the model version was not recorded per proof"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents (Anthropic) wrote the Lean proofs under Carlo Perassi's
+        direction, one statement at a time, and submitted them to the Prove2Me
+        platform (https://prove2.me), which checked and accepted them. They were
+        then mirrored into diaz-modulus-lean, where the main theorem has been
+        since 2026-10-02. The exception is the Lindemann–Weierstrass module,
+        which is Yuyang Zhao's proof from Mathlib pull request #28013, adapted
+        to the platform's Mathlib revision and submitted to Prove2Me. The proofs
+        use ordinary Mathlib tactics and terms; there is no native_decide.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "not recorded"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A Claude agent made this extract under Carlo Perassi's direction: it
+        copied the thirty-five modules from diaz-modulus-lean, renamed the
+        import paths and namespaces, and wrote Challenge.lean, Solution.lean,
+        this file, the README and the CI workflow.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "not recorded"
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean code and the texts in this repository were written by Claude agents
+    (Anthropic) under the direction of Carlo Perassi, who is responsible for
+    them, except for the Lindemann–Weierstrass module credited above. No claim
+    rests on an assertion by a language model: the proof is checked by Lean's
+    kernel at the pinned toolchain, and the axioms of the compared theorem were
+    audited with #print axioms.
+
+fidelity:
+  divergences: >-
+    None known. The Challenge states Baker's theorem in the form of Baker's
+    Theorem 2.1 (1975) and Waldschmidt's Theorem 1.6. Points a reader may
+    weigh:
+
+    (1) A logarithm of an algebraic number is any complex number l with
+    exp l algebraic; no branch of the logarithm is chosen. This is the set
+    exp⁻¹(Q̄^×) of Baker's and Waldschmidt's statements, where log α may be any
+    determination.
+
+    (2) Algebraic means IsAlgebraic ℚ for a complex number, that is, a root of
+    a non-zero polynomial with rational coefficients.
+
+    (3) The conclusion is stated for one choice of β₀, …, βₙ at a time: if they
+    are not all zero, the form does not vanish. Over all choices this is the
+    linear independence of 1, λ₁, …, λₙ over the algebraic numbers. The
+    homogeneous form is the case b₀ = 0, and n = 0 is allowed (the statement is
+    then trivial).
+
+    (4) The theorem is qualitative. It gives no lower bound for
+    |β₀ + β₁λ₁ + ⋯ + βₙλₙ|, so it is not Baker's effective theorem nor that of
+    Baker and Wüstholz.
+
+    (5) The compared theorem is named
+    BakerLinearForms.baker_linear_forms_in_logarithms_theorem and the library
+    theorem BakerLinearForms.Transcendence.baker_linear_forms_in_logarithms.
+    The names differ only because Challenge and Solution must declare the same
+    name while Solution imports the library. The two statements are the same
+    term.
+
+review:
+  status: "machine-checked; no human expert review of the Lean"
+  reviewers: []
+  notes: >-
+    Checks made: the Prove2Me platform checked and accepted the proofs when they
+    were first submitted. This repository builds with lake build under
+    leanprover/lean4:v4.36.0 with Mathlib v4.36.0. #print axioms lists only
+    propext, Classical.choice and Quot.sound for the compared theorem and for
+    the library theorem. The compared statement is the same Lean term in
+    Challenge.lean and in Solution.lean, and the same as that of the library
+    theorem, checked by printing the three elaborated types in full, with every
+    implicit and instance argument, from separate environments. Comparator (the toolchain's lake comparator, sandboxed with
+    bubblewrap on Linux) runs in this repository's CI; it was not run locally,
+    on macOS. No mathematician has reviewed the Lean code, and the Challenge
+    statement has not been reviewed against the sources by anyone independent
+    of its authors.
+
+alignment:
+  namespace: "BakerLinearForms"
+  statements:
+    - source: "Baker 1966; Baker 1975, Theorem 2.1; Waldschmidt 2000, Theorem 1.6: Baker's theorem on linear forms in logarithms, with a constant term"
+      lean: "BakerLinearForms.baker_linear_forms_in_logarithms_theorem"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        l : Fin n → ℂ are the logarithms λ₁, …, λₙ; LinearIndependent ℚ l is
+        their linear independence over ℚ; IsAlgebraic ℚ (Complex.exp (l i))
+        says that exp λᵢ is algebraic; b₀ and b are β₀ and β₁, …, βₙ, algebraic
+        by hb₀ and hb, and not all zero by hne; the conclusion is
+        β₀ + Σ βᵢλᵢ ≠ 0. Proved by the library theorem
+        BakerLinearForms.Transcendence.baker_linear_forms_in_logarithms.
+
+acknowledgements: >-
+  Yuyang Zhao, whose Lean proof of the Lindemann–Weierstrass theorem (Mathlib
+  pull request #28013) is included in adapted form; the Mathlib community, for
+  Lean 4 and Mathlib; and the Prove2Me platform, where the proofs were first
+  submitted and checked.

@@ -1,0 +1,6 @@
+# Lean build artefacts
+/.lake/
+*.olean
+*.ilean
+
+.DS_Store

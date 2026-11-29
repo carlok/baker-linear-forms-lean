@@ -23,7 +23,7 @@ are algebraic numbers, not all zero, then
   `β₀ + β₁ λ₁ + ⋯ + βₙ λₙ ≠ 0`.
 
 This is the qualitative theorem of A. Baker (*Linear forms in the logarithms of algebraic
-numbers I*, Mathematika 13 (1966), 204–216), in its inhomogeneous form, with the constant term
+numbers I–IV*, Mathematika 13 (1966) – 15 (1968)), in its inhomogeneous form, with the constant term
 `β₀`. It is Theorem 2.1 of Baker's *Transcendental Number Theory* (Cambridge University Press,
 1975) and Theorem 1.6 of M. Waldschmidt's *Diophantine Approximation on Linear Algebraic Groups*
 (Grundlehren 326, Springer, 2000). It gives no lower bound for the linear form; the effective

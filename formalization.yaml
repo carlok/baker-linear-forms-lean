@@ -11,7 +11,12 @@ project:
     ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then
     β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0; equivalently, 1, λ₁, …, λₙ are linearly
     independent over the algebraic numbers. No lower bound for the linear form
-    is stated. The proof is not Baker's: it follows the route of Bertrand and
+    is stated. The intended readers are those working in transcendental number
+    theory and Diophantine approximation, those who use Baker's theorem as a
+    black box, and those working on formal analytic number theory; Karatarakis
+    and Wiedijk, who formalised the Gelfond–Schneider theorem in Lean
+    (arXiv:2603.24823, 2026), name Baker's theorem in their conclusion as the
+    most natural extension of that work. The proof is not Baker's: it follows the route of Bertrand and
     Masser (1980), as Waldschmidt writes it in Chapter 4 of Diophantine
     Approximation on Linear Algebraic Groups (2000). The criterion of
     Schneider–Lang for ℂ^{d₀} × (ℂ^×)^{d₁} with d₀ ≤ 1 and a Cartesian set of
@@ -38,18 +43,21 @@ classification:
   msc2020: ["11J86", "11J81", "68V20"]
 
 sources:
-  - title: "Linear forms in the logarithms of algebraic numbers I"
+  - title: "Linear forms in the logarithms of algebraic numbers I–IV"
     authors:
       - "A. Baker"
     type: "paper"
-    location: "Mathematika 13 (1966), 204–216"
+    location: "Mathematika 13 (1966), 204–216; 14 (1967), 102–107 and 220–228; 15 (1968), 204–216"
     relationship: formalizes
     note: >-
-      The theorem. The Lean statement is Baker's qualitative theorem in the form
-      with a constant term: 1, λ₁, …, λₙ are linearly independent over the
-      algebraic numbers when the λᵢ are logarithms of algebraic numbers,
-      linearly independent over ℚ. The Lean proof does not follow Baker's
-      method; it follows Waldschmidt's Chapter 4 (below).
+      The series in which Baker proved the theorem, cited as Waldschmidt (2000)
+      cites it; Waldschmidt's Chapter 4 dates Theorem 1.6 to 1966. The Lean
+      statement is Baker's qualitative theorem in the form with a constant
+      term, as stated in Baker (1975), Theorem 2.1, and Waldschmidt (2000),
+      Theorem 1.6: 1, λ₁, …, λₙ are linearly independent over the algebraic
+      numbers when the λᵢ are logarithms of algebraic numbers, linearly
+      independent over ℚ. The Lean proof does not follow Baker's method; it
+      follows Waldschmidt's Chapter 4 (below).
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Diophantine Approximation on Linear Algebraic Groups"
@@ -64,11 +72,12 @@ sources:
       Schneider–Lang for Cartesian products, is proved for d₀ ≤ 1 directly as in
       §4.6, with the Schwarz lemma of Proposition 4.7 and the auxiliary function
       of Proposition 4.10, and gives Theorem 4.5 through the trace form. Two
-      departures: step 5 of §4.6 is carried out with vanishing to a given total
-      order instead of to a given order in each coordinate, which the change of
-      variables there does not preserve (only the constants change); and the
-      asymptotic inequalities that the parameters of §4.6 must satisfy, which
-      the book states without proof, are proved. It is a formal proof in that
+      points differ in form from the printed proof, and only the constants
+      change: in step 5 of §4.6 the vanishing is tracked to a given total order
+      rather than to a given order in each coordinate, because the change of
+      variables made there preserves the former; and the asymptotic
+      inequalities that the parameters of §4.6 must satisfy, which the book
+      states without proof, are proved. It is a formal proof in that
       method, not a line-by-line transcription of the book.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -137,8 +146,8 @@ related_formalizations:
       M. Karatarakis's Lean formalisation of Baker's theorem by the same route,
       Chapter 4 of Waldschmidt's book, with Corollary 4.2 for every d₀ ≤ n and
       Proposition 4.7, on the branch baker of his Mathlib fork (last commit
-      2026-09-24, not in Mathlib). The proofs here were written without use of
-      it.
+      2026-09-24 22:37 UTC, not in Mathlib). The proofs here were written
+      without use of it.
   - id: "https://github.com/jcobosmeta/lean-matveev-theorem"
     relationship: independent
     note: >-
@@ -146,6 +155,26 @@ related_formalizations:
       logarithms, created on 2026-11-24, which proves the same qualitative
       theorem completely (Matveev.Baker.baker) by Baker's own method, following
       Chapter 2 of his 1975 book. It was not used here.
+  - id: "https://github.com/jrh13/hol-light/commit/078839ea84531bd6c6cec9a58ebf69ba37149e0e"
+    relationship: independent
+    note: >-
+      HOL Light, commit 078839e (2026-11-07, committed by John Harrison, whose
+      message describes the development as produced by Claude), adds the
+      directory Baker/. Its README lists BAKER_LINEAR_INDEPENDENCE (Baker 1975,
+      Theorem 2.1, the theorem stated here), BAKER_FELDMAN (Theorem 3.1, the
+      effective lower bound), Gelfond–Schneider and Hermite–Lindemann as
+      corollaries, and Diophantine applications. A different prover; it was not
+      used here.
+  - id: "https://github.com/mccorvie/riemann-masullo"
+    relationship: independent
+    note: >-
+      A Lean formalisation of A. M. Masullo's The Music of the Primes. Its files
+      RiemannMasullo/ForMathlib/NumberTheory/Transcendental/BakerLowerBound.lean
+      and BakerCoreBridge.lean (commits of 2026-11-25) port HOL Light's Baker
+      core; according to its commit messages they prove the lower bound for
+      linear forms in ℚ-independent logarithms (BAKER_LOWER_BOUND_INDEPENDENT),
+      which implies the qualitative theorem. Its Lean files were not read, and
+      it was not used here.
 
 status:
   scope: >-

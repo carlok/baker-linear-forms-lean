@@ -92,10 +92,12 @@ several variables, with no zero estimate.
 - `schneider_lang_cartesian` is the criterion of Schneider–Lang for
   ℂ^{d₀} × (ℂ^×)^{d₁} with d₀ ≤ 1 and a Cartesian set of points (the book's
   Corollary 4.2), proved directly as in §4.6: Siegel's lemma gives an auxiliary
-  function with small values (Proposition 4.10, `siegel_small_values`), a Schwarz
-  lemma for Cartesian products (Proposition 4.7, `cartesian_schwarz`) makes it
-  vanish, and Liouville's inequality at a first non-vanishing derivative gives
-  the contradiction.
+  function with small values (Proposition 4.10, `siegel_small_values`), and
+  Cauchy's upper estimate against Liouville's lower estimate makes it vanish on
+  an initial grid. A Schwarz lemma for Cartesian products (Proposition 4.7,
+  `cartesian_schwarz`), followed by Cauchy's inequality, then bounds a first
+  non-vanishing derivative from above, which contradicts Liouville's lower
+  estimate there.
 - `baker_number_field_basis` is the book's Theorem 4.5: if (βₖ) is a basis of a
   number field K ⊂ ℂ over ℚ and ℓₖ are logarithms of algebraic numbers with
   ∑ βₖℓₖ algebraic, then every ℓₖ is zero. The criterion is applied to the

@@ -6,7 +6,7 @@ project:
   name: "Baker's theorem on linear forms in logarithms"
   description: >-
     A Lean 4 and Mathlib proof of Baker's theorem on linear forms in logarithms
-    (1966), in its qualitative form with a constant term: if λ₁, …, λₙ are
+    (1966–67), in its qualitative form with a constant term: if λ₁, …, λₙ are
     complex numbers whose exponentials are algebraic, linearly independent over
     ℚ, and β₀, β₁, …, βₙ are algebraic numbers, not all zero, then
     β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0; equivalently, 1, λ₁, …, λₙ are linearly
@@ -51,7 +51,10 @@ sources:
     relationship: formalizes
     note: >-
       The series in which Baker proved the theorem, cited as Waldschmidt (2000)
-      cites it; Waldschmidt's Chapter 4 dates Theorem 1.6 to 1966. The Lean
+      cites it; Waldschmidt's Chapter 4 dates Theorem 1.6 to 1966. Part I
+      treats linear forms without a constant term; part III (1967) proves that
+      a non-vanishing linear form in logarithms with algebraic coefficients is
+      not algebraic, which gives the constant term. The Lean
       statement is Baker's qualitative theorem in the form with a constant
       term, as stated in Baker (1975), Theorem 2.1, and Waldschmidt (2000),
       Theorem 1.6: 1, λ₁, …, λₙ are linearly independent over the algebraic
@@ -148,6 +151,15 @@ related_formalizations:
       Proposition 4.7, on the branch baker of his Mathlib fork (last commit
       2026-09-24 22:37 UTC, not in Mathlib). The proofs here were written
       without use of it.
+  - id: "https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/roy-strong-six.yaml"
+    relationship: independent
+    note: >-
+      The LeanPool project roy-strong-six (S. Krisman, N. Guan, Y. Hu;
+      announced 2026-10-18) proves Waldschmidt's quotient theorem,
+      LeanPool.StrongSix.M2.waldschmidtTheorem1. Its card does not list Baker's
+      theorem, but the theorem follows from it, as LeanPool's review of the
+      port of this repository (LeanPool/lean-pool#1185) sketches. Its code was
+      not read, and it was not used here.
   - id: "https://github.com/jcobosmeta/lean-matveev-theorem"
     relationship: independent
     note: >-
@@ -305,7 +317,7 @@ review:
 alignment:
   namespace: "BakerLinearForms"
   statements:
-    - source: "Baker 1966; Baker 1975, Theorem 2.1; Waldschmidt 2000, Theorem 1.6: Baker's theorem on linear forms in logarithms, with a constant term"
+    - source: "Baker 1966–67 (parts I–III); Baker 1975, Theorem 2.1; Waldschmidt 2000, Theorem 1.6: Baker's theorem on linear forms in logarithms, with a constant term"
       lean: "BakerLinearForms.baker_linear_forms_in_logarithms_theorem"
       module: "Challenge"
       status: "proved"

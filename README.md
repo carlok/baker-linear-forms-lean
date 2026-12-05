@@ -6,7 +6,7 @@ library so that it can be checked on its own. It is registered in
 [PALOMAR-2026-12-04-000041](https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000041&version=1)
 (version 1, at commit `8b89043`).
 
-**Theorem** (Baker 1966). Let λ₁, …, λₙ be logarithms of algebraic numbers,
+**Theorem** (Baker 1966–67). Let λ₁, …, λₙ be logarithms of algebraic numbers,
 linearly independent over ℚ. Then 1, λ₁, …, λₙ are linearly independent over the
 field of algebraic numbers: if β₀, β₁, …, βₙ are algebraic numbers, not all
 zero, then β₀ + β₁λ₁ + ⋯ + βₙλₙ ≠ 0.
@@ -39,8 +39,11 @@ Sources: A. Baker, Linear forms in the logarithms of algebraic numbers I–IV,
 204–216; A. Baker, *Transcendental Number Theory*, Cambridge University Press,
 1975, Theorem 2.1; M. Waldschmidt, *Diophantine Approximation on Linear
 Algebraic Groups*, Grundlehren 326, Springer, 2000, Theorem 1.6, which
-Waldschmidt dates to 1966 (Chapter 4). `Challenge.lean` explains how to read the
-Lean statement.
+Waldschmidt dates to 1966 (Chapter 4), his reference being the whole series.
+Part I treats linear forms without a constant term; part III (1967) proves that
+a non-vanishing linear form in logarithms with algebraic coefficients is not
+algebraic, which gives the constant term β₀. `Challenge.lean` explains how to
+read the Lean statement.
 
 ## Where the proof lives
 
@@ -136,6 +139,13 @@ proved.
   created on 2026-11-24 (13:38 UTC), proves the same theorem
   (`Matveev.Baker.baker`) by Baker's own method, following Chapter 2 of his book,
   as part of a formalisation of Matveev's lower bound.
+- **Lean, in LeanPool, by another theorem.** The LeanPool project
+  `roy-strong-six` (S. Krisman, N. Guan, Y. Hu; announced 2026-10-18) proves
+  Waldschmidt's quotient theorem, `LeanPool.StrongSix.M2.waldschmidtTheorem1`.
+  Its card does not list Baker's theorem, but the theorem follows from it, as
+  LeanPool's review of the port of this repository sketches
+  ([LeanPool/lean-pool#1185](https://github.com/LeanPool/lean-pool/pull/1185)).
+  Its code was not read.
 - **LeanEval.** The problem
   [`bakerWustholz_linearForms_logs`](https://lean-lang.org/eval/problems/bakerWustholz_linearForms_logs/)
   states the Baker–Wüstholz lower bound for homogeneous forms with integer

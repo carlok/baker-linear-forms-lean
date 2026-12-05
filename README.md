@@ -1,9 +1,10 @@
 # Baker's theorem on linear forms in logarithms in Lean 4
 
 This repository holds one theorem and its proof, extracted from a larger
-library so that it can be checked on its own, in the form that
-[Palomar](https://palomar-registry.org/), a registry of machine-checked proofs,
-accepts.
+library so that it can be checked on its own. It is registered in
+[Palomar](https://palomar-registry.org/), a registry of machine-checked proofs, as
+[PALOMAR-2026-12-04-000041](https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000041&version=1)
+(version 1, at commit `8b89043`).
 
 **Theorem** (Baker 1966). Let λ₁, …, λₙ be logarithms of algebraic numbers,
 linearly independent over ℚ. Then 1, λ₁, …, λₙ are linearly independent over the

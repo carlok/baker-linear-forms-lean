@@ -1,0 +1,17 @@
+# Configuration of the lean-proof-guard checks (.github/workflows/lean-proof-guard.yml);
+# every key and default: https://github.com/carlok/lean-proof-guard/blob/b5aa952357f10aee4c5004f6a295bf2e35cbf0f9/examples/lean-proof-guard.toml
+
+[env_audit]
+# The library and the Solution module. Every declaration in them is audited; Challenge.lean,
+# which holds the pinned statements with `sorry`, is not a root.
+roots = ["BakerLinearForms", "Solution"]
+
+[comparator]
+# comparator.json and Challenge.lean as registered on Palomar; nanoda and con-ron as Palomar runs them.
+external_kernels = ["nanoda", "con-ron"]
+
+[kernel_check]
+# Challenge (a default target) holds the pinned statements with `sorry`; check the library and
+# the solution instead. lakefile.toml is rewritten in the CI checkout only. Mathlib is a
+# dependency, so this runs weekly and on manual runs, with --paranoid ("auto").
+default_targets = ["BakerLinearForms", "Solution"]

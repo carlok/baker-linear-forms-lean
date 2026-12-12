@@ -6,6 +6,11 @@ library so that it can be checked on its own. It is registered in
 [PALOMAR-2026-12-04-000041](https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000041&version=1)
 (version 1, at commit `8b89043`).
 
+A shorter port of it was merged into [LeanPool](https://github.com/LeanPool/lean-pool) on
+5 December 2026, as the project
+[`baker-linear-forms`](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/baker-linear-forms.yaml)
+([LeanPool/lean-pool#1185](https://github.com/LeanPool/lean-pool/pull/1185)).
+
 **Theorem** (Baker 1966–67). Let λ₁, …, λₙ be logarithms of algebraic numbers,
 linearly independent over ℚ. Then 1, λ₁, …, λₙ are linearly independent over the
 field of algebraic numbers: if β₀, β₁, …, βₙ are algebraic numbers, not all

@@ -1,5 +1,5 @@
 # Configuration of the lean-proof-guard checks (.github/workflows/lean-proof-guard.yml);
-# every key and default: https://github.com/carlok/lean-proof-guard/blob/d2fff48b4596966544f686c52b9e8d2371d91133/examples/lean-proof-guard.toml
+# every key and default: https://github.com/carlok/lean-proof-guard/blob/af38394eef09cc3bf1eb55ad782e972acc95ff67/examples/lean-proof-guard.toml
 
 [env_audit]
 # The library and the Solution module. Every declaration in them is audited; Challenge.lean,
@@ -13,7 +13,7 @@ external_kernels = ["nanoda", "con-ron"]
 [kernel_check]
 # Challenge (a default target) holds the pinned statements with `sorry`; check the library and
 # the solution instead. lakefile.toml is rewritten in the CI checkout only. Mathlib is a
-# dependency, so this runs after a merge (the push to main) and on manual runs, with --paranoid
-# ("auto"). Every job runs only when a Lean file, a lakefile, the toolchain, the manifest,
+# dependency, so this runs after a merge (the push to main) and on manual runs, with Lean's
+# default kernel (--paranoid does not fit a hosted runner with Mathlib). Every job runs only when a Lean file, a lakefile, the toolchain, the manifest,
 # comparator.json or a workflow changes ([project] watch, by default).
 default_targets = ["BakerLinearForms", "Solution"]

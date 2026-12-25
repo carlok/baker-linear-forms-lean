@@ -4,6 +4,7 @@ defaultTargets = ["BakerLinearForms", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
+autoImplicit = false
 relaxedAutoImplicit = false
 
 [[require]]
